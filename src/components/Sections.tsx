@@ -50,20 +50,21 @@ export function Work() {
             <Kicker>Portfolio</Kicker>
             <Words text="Selected work." className="h2" />
           </div>
-          <p className="head__side" data-fade>Real products with real backends. Open them, click around, see how they hold up.</p>
+          <p className="head__side" data-fade>AI systems, SaaS platforms and real-time apps, from model pipelines to databases. Open the live ones, read the source of the rest.</p>
         </header>
         <div className="work">
-          {PROJECTS.map((p, i) => {
-            const Tag = p.live ? "a" : "div";
+          {PROJECTS.map((p) => {
+            const href = p.live ?? p.github;
+            const Tag = href ? "a" : "div";
             return (
-              <article className={`work__item work__item--${i % 2 ? "b" : "a"}`} key={p.slug} data-fade>
+              <article className="work__item" key={p.slug} data-fade>
                 <Tag
                   className="work__card"
-                  data-cursor={p.live ? "Open" : "Soon"}
-                  {...(p.live ? { href: p.live, target: "_blank", rel: "noopener noreferrer", "aria-label": `${p.title} (opens live site)` } : {})}
+                  data-cursor={p.live ? "Open" : p.github ? "Code" : "Soon"}
+                  {...(href ? { href, target: "_blank", rel: "noopener noreferrer", "aria-label": `${p.title} (${p.live ? "opens live site" : "opens source code on GitHub"})` } : {})}
                 >
-                  <div className="work__img"><img src={p.cover} alt="" loading="lazy" width="1200" height="1500" data-parallax /></div>
-                  <span className={`badge ${p.live ? "" : "badge--soft"}`}>{p.status}</span>
+                  <div className="work__img"><img src={p.cover} alt={`${p.title} preview`} loading="lazy" width="1600" height="1200" {...(p.shot ? {} : { "data-parallax": true })} /></div>
+                  <span className={`badge ${p.status === "Live" ? "" : p.status === "Open source" ? "badge--oss" : "badge--soft"}`}>{p.status}</span>
                 </Tag>
                 <div className="work__meta">
                   <div>
@@ -74,6 +75,12 @@ export function Work() {
                 </div>
                 <p className="work__desc">{p.description}</p>
                 <ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+                {(p.live || p.github) && (
+                  <div className="work__links">
+                    {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer">Live site <i aria-hidden="true">↗</i></a>}
+                    {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer">Source on GitHub <i aria-hidden="true">↗</i></a>}
+                  </div>
+                )}
               </article>
             );
           })}
