@@ -84,6 +84,7 @@ export const PROJECTS: Project[] = [
       "A Figma-style multiplayer canvas with live cursors and shared editing, built on a Supabase real-time backend.",
     tech: ["React", "TypeScript", "Supabase", "Framer Motion"],
     cover: "/projects/figma-clone.webp",
+    shot: true,
     live: "https://fig-pro-clone.vercel.app/",
   },
   {
@@ -96,6 +97,7 @@ export const PROJECTS: Project[] = [
       "A cinematic concept storefront for a performance-apparel brand: a full-bleed campaign hero, an editorial product rail and an interactive \u201cRunway\u201d outfit builder with a saved styling bag.",
     tech: ["Concept", "E-commerce UI", "Interactive", "Responsive"],
     cover: "/projects/velga.webp",
+    shot: true,
     live: "https://ilovenike-ofxl.vercel.app/",
   },
   {
@@ -107,6 +109,7 @@ export const PROJECTS: Project[] = [
     description: "A simulation game about everyday life, currently in development.",
     tech: ["Game design", "Simulation"],
     cover: "/projects/life-sim.webp",
+    shot: true,
   },
 ];
 
