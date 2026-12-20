@@ -97,7 +97,6 @@ export const PROJECTS: Project[] = [
       "A cinematic concept storefront for a performance-apparel brand: a full-bleed campaign hero, an editorial product rail and an interactive \u201cRunway\u201d outfit builder with a saved styling bag.",
     tech: ["Concept", "E-commerce UI", "Interactive", "Responsive"],
     cover: "/projects/velga.webp",
-    shot: true,
     live: "https://ilovenike-ofxl.vercel.app/",
   },
 ];
