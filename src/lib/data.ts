@@ -68,7 +68,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     status: "Live",
     description:
-      "A full-stack invoicing platform for freelancers: Stripe payments, automated reminders, payment tracking and PDF generation in one place.",
+      "A payments platform that helps freelancers get paid faster: professional invoices, Stripe checkout, automated reminders, payment tracking and PDF generation in one place.",
     tech: ["React", "TypeScript", "FastAPI", "Stripe", "PostgreSQL"],
     cover: "/projects/collecto.webp",
     shot: true,
@@ -99,17 +99,6 @@ export const PROJECTS: Project[] = [
     cover: "/projects/velga.webp",
     shot: true,
     live: "https://ilovenike-ofxl.vercel.app/",
-  },
-  {
-    slug: "life-sim",
-    title: "Life simulation game",
-    kind: "Game · In development",
-    year: "2026",
-    status: "In development",
-    description: "A simulation game about everyday life, currently in development.",
-    tech: ["Game design", "Simulation"],
-    cover: "/projects/life-sim.webp",
-    shot: true,
   },
 ];
 
@@ -167,7 +156,7 @@ export const REASONS = [
 ];
 
 export const STATS = [
-  { value: 7, suffix: "", label: "Products built" },
+  { value: 6, suffix: "", label: "Products built" },
   { value: 3, suffix: "", label: "AI systems, open source" },
   { value: 100, suffix: "%", label: "Hands-on, start to finish" },
 ];
